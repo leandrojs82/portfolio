@@ -551,7 +551,9 @@
             border: 1px solid #56482f;
             border-radius: 7px;
             box-shadow: 18px 18px 0 #11100d, 19px 19px 0 #403521;
-            overflow: hidden
+            overflow: hidden;
+            transition: transform 0.18s ease-out,
+            box-shadow 0.35s ease;
         }
 
         .panel-top,
@@ -1211,7 +1213,53 @@
                     href="https://www.linkedin.com/in/leandro-silva82/">LinkedIn</a></div>
         </div>
     </footer>
-    <script>(() => { const list = document.querySelector('#lista-projetos'); const count = document.querySelector('.carousel-count'); const slides = [...list.children]; let current = 0; function update() { const left = list.scrollLeft; current = slides.reduce((best, el, i) => Math.abs(el.offsetLeft - list.offsetLeft - left) < Math.abs(slides[best].offsetLeft - list.offsetLeft - left) ? i : best, 0); count.textContent = (current + 1) + ' / ' + slides.length } document.querySelectorAll('.carousel-button').forEach(button => button.addEventListener('click', () => { current = (current + Number(button.dataset.direction) + slides.length) % slides.length; list.scrollTo({ left: slides[current].offsetLeft - list.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); count.textContent = (current + 1) + ' / ' + slides.length })); list.addEventListener('scroll', update, { passive: true }) })();</script>
+    <script>(() => { const list = document.querySelector('#lista-projetos'); const count = document.querySelector('.carousel-count'); const slides = [...list.children]; let current = 0; function update() { const left = list.scrollLeft; current = slides.reduce((best, el, i) => Math.abs(el.offsetLeft - list.offsetLeft - left) < Math.abs(slides[best].offsetLeft - list.offsetLeft - left) ? i : best, 0); count.textContent = (current + 1) + ' / ' + slides.length } document.querySelectorAll('.carousel-button').forEach(button => button.addEventListener('click', () => { current = (current + Number(button.dataset.direction) + slides.length) % slides.length; list.scrollTo({ left: slides[current].offsetLeft - list.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); count.textContent = (current + 1) + ' / ' + slides.length })); list.addEventListener('scroll', update, { passive: true }) })();
+
+        (() => {
+            const panel = document.querySelector('.work-panel');
+
+            if (!panel) return;
+
+            const mouse = window.matchMedia(
+                '(hover: hover) and (pointer: fine)'
+            );
+
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            );
+
+            function resetPanel() {
+                panel.style.transform = '';
+            }
+
+            panel.addEventListener('pointermove', (event) => {
+                if (!mouse.matches || reducedMotion.matches) {
+                    resetPanel();
+                    return;
+                }
+
+                const rect = panel.getBoundingClientRect();
+
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+
+                const rotateY = (x - 0.5) * 10;
+                const rotateX = (0.5 - y) * 8;
+
+                panel.style.transform = `
+      perspective(1100px)
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+    `;
+            });
+
+            panel.addEventListener('pointerleave', resetPanel);
+
+            reducedMotion.addEventListener('change', resetPanel);
+            mouse.addEventListener('change', resetPanel);
+        })();
+    </script>
+
 </body>
 
 </html>
