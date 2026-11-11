@@ -553,7 +553,7 @@
             box-shadow: 18px 18px 0 #11100d, 19px 19px 0 #403521;
             overflow: hidden;
             transition: transform 0.18s ease-out,
-            box-shadow 0.35s ease;
+                box-shadow 0.35s ease;
         }
 
         .panel-top,
@@ -984,6 +984,29 @@
                 transform: none !important;
             }
         }
+
+
+        /* ETAPA 4 — ANIMAÇÕES DE ENTRADA */
+
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .js-reveal .reveal {
+                opacity: 0;
+                transform: translateY(24px);
+                transition:
+                    opacity 0.7s ease,
+                    transform 0.7s ease;
+            }
+
+            .js-reveal .reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 
@@ -1257,6 +1280,46 @@
 
             reducedMotion.addEventListener('change', resetPanel);
             mouse.addEventListener('change', resetPanel);
+        })();
+
+        (() => {
+            const sections = document.querySelectorAll(
+                '#sobre, #projetos, #experiencia, #interesses'
+            );
+
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            );
+
+            if (
+                !('IntersectionObserver' in window) ||
+                reducedMotion.matches
+            ) return;
+
+            sections.forEach(section => {
+                section.classList.add('reveal');
+            });
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.05,
+                    rootMargin: '0px 0px 80px 0px'
+                }
+            );
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            document.documentElement.classList.add('js-reveal');
         })();
     </script>
 
