@@ -98,7 +98,7 @@ const CONFIG = {
     },
     {
       nome: "Desafio Full Stack Semanal", arte: "estudos",
-      url: "https://github.com/leandrojs82/Desafio_Full_Stack_Semanal",
+      url: "https://leandrojs82.github.io/Desafio_Full_Stack_Semanal/",
       descricao: "10 desafios práticos com funcionalidades, instruções de execução e aprendizados. Os temas incluem QR Code, análise de despesas, APIs Java/Spring, SQL, auditoria de cadastro e relatório de vendas.",
       stack: ["HTML", "CSS", "JavaScript", "Python", "Java", "Spring Boot", "PostgreSQL"]
     }
